@@ -1,0 +1,121 @@
+.social-info{
+    font-size:1.5rem;
+    display:flex;
+    justify-content:center;
+}
+.company-info{
+    display:flex;
+    justify-content:center;
+}
+.fa-facebook{
+    margin:10px;
+}
+.fa-instagram{
+    margin:10px;
+}
+.fa-youtube{
+    margin:10px;
+}
+.fa-twitter{
+    margin:10px;
+}
+.fa-linkedin{
+    margin:10px;
+}
+.fa-whatsapp{
+    margin:10px;
+}
+.other-terms{
+    display:flex;
+    justify-content:center;
+}
+a{
+    margin:10px;
+    text-decoration: none !important;
+}
+a:hover{
+    text-decoration: underline !important;
+}
+footer{
+    background-color: aquamarine;
+}
+.cards-container{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 20px;
+}
+
+.card{
+    width: 18rem;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card-img-top{
+    width: 100%;
+    height: 18rem;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+}
+.card-body{
+    padding: 10px;
+}
+.navbar{
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    padding: 0.8rem 1rem;
+}
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main{
+    flex: 1;
+}
+.navbar-brand{
+    font-size: 2rem;
+}
+.fa-compass{
+    color: blueviolet;
+}
+.add-btn{
+    background-color: blueviolet;
+}
+.edit-btn{
+    background-color: blueviolet;
+}
+.show-card{
+    width: 1000px;
+
+    margin: auto;
+}
+.review-card{
+    width:100%;
+    min-height:180px;
+    border-radius:15px;
+    padding:10px;
+}
+
+.review-card .card-body{
+    padding:20px;
+}
+
+.review-card .card-text{
+    text-align:justify;
+    line-height:1.8;
+}
+
+.preview{
+    height:250px;
+    width:250px
+}
+
+#map{
+    height: 400px;
+    width:700px;
+}

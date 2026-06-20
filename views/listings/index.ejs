@@ -1,0 +1,137 @@
+<% layout("/layouts/boilerplate")%>
+
+<style>
+    .icon{
+        opacity: 0.7;
+        margin-top: 2rem;
+        text-align: center;
+    }
+
+    .icon:hover{
+        opacity:1;
+        cursor:grab;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+        transform: translateY(-3px);
+    }
+
+    .tax-info{
+        display:none;
+    }
+
+    .tax-toggle{
+        border: 2px solid black;
+        border-radius: 1rem;
+        height: 2rem;
+        padding: 0.75rem 1rem;
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background-color: white;
+        margin-top: 2rem;
+    }
+
+    .tax-toggle p{
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    .tax-toggle .form-check{
+        margin: 0;
+    }
+</style>
+
+<div class="container mb-3 mt-2">
+    <div class="d-flex flex-wrap align-items-center gap-4 outer">
+
+        <div class="icon">
+            <i class="fa-solid fa-fire fa-lg"></i>
+            <p>Trending</p>
+        </div>
+
+        <div class="icon">
+            <i class="fa-solid fa-bed fa-lg"></i>
+            <p>Rooms</p>
+        </div>
+
+        <div class="icon">
+            <i class="fa-solid fa-city fa-lg"></i>
+            <p>Iconic Cities</p>
+        </div>
+
+        <div class="icon">
+            <i class="fa-solid fa-mountain fa-lg"></i>
+            <p>Mountains</p>
+        </div>
+
+        <div class="icon">
+            <i class="fa-solid fa-chess-rook fa-lg"></i>
+            <p>Castles</p>
+        </div>
+
+        <div class="icon">
+            <i class="fa-solid fa-water fa-lg"></i>
+            <p>Amazing Pools</p>
+        </div>
+
+        <div class="icon">
+            <i class="fa-solid fa-umbrella-beach fa-lg"></i>
+            <p>Beach</p>
+        </div>
+
+        <div class="icon">
+            <i class="fa-solid fa-tree fa-lg"></i>
+            <p>Nature</p>
+        </div>
+
+        <div class="icon">
+            <i class="fa-solid fa-snowflake fa-lg"></i>
+            <p>Winter</p>
+        </div>
+
+        <!-- TAX TOGGLE -->
+        <div class="tax-toggle">
+            <p>Display total after taxes</p>
+
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="switchCheckDefault">
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="cards-container">
+    <% for(list of allListings) { %>
+        <a href="/listings/<%= list._id %>">
+            <div class="card" style="width: 18rem;">
+                <img src="<%=list.image.url%>" class="card-img-top" alt="image">
+
+                <div class="card-body">
+                    <p class="card-text"><%=list.title%></p>
+
+                    <p class="card-text">
+                        &#8377;<%=list.price.toLocaleString("en-IN") %>/night
+                        <i class="tax-info">&nbsp;&nbsp;&nbsp;+18% GST</i>
+                    </p>
+                </div>
+            </div>
+        </a>
+    <% } %>
+</div>
+
+<script>
+    let taxSwitch = document.getElementById("switchCheckDefault");
+
+    taxSwitch.addEventListener("click", () => {
+        let taxInfo = document.getElementsByClassName("tax-info");
+
+        for(info of taxInfo){
+            if(info.style.display != "inline"){
+                info.style.display = "inline";
+            } else{
+                info.style.display = "none";
+            }
+        }
+    });
+</script>

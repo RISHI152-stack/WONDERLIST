@@ -1,0 +1,52 @@
+<style>
+  .search-btn{
+    background-color: blueviolet;
+    color:white;
+    border-radius: 25px;
+    padding:0 1rem 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .search-btn:hover{
+    background-color: blueviolet;
+    color:white;
+  }
+  .search-btn i{
+     margin-right: 0;
+  }
+  .search-inp{
+     border-radius: 25px;
+     padding:0.5rem 3rem 0.5rem 3rem;
+  }
+</style>
+<nav class="navbar navbar-expand-lg sticky-top border-bottom">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"><i class="fa-solid fa-compass"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/listings">Explore</a>
+        </li>
+      </ul>
+      <form class="d-flex navbar-nav ms-auto" role="search">
+        <input class="form-control me-2 search-inp" type="search" placeholder="Search Destinations" aria-label="Search"/>
+        <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+    </form>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">Add new list</a>
+        <% if(!currUser) { %> 
+          <a class="nav-link" href="/signup"><b>SignUp</b></a>
+          <a class="nav-link" href="/login"><b>Login</b></a>
+        <% } %>
+        <% if(currUser) { %> 
+          <a class="nav-link" href="/logout"><b>LogOut</b></a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
