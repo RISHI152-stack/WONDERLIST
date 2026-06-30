@@ -26,14 +26,14 @@ const mbxGeocoding = require("@mapbox/mapbox-sdk/services/geocoding");
 const mapToken = process.env.MAP_TOKEN;
 const geocodingClient=mbxGeocoding({accessToken:mapToken});
    
-// const MONGO_URL="mongodb://127.0.0.1:27017/wonderlist";
-const dbUrl = process.env.ATLASDB_URL;
+const MONGO_URL="mongodb://127.0.0.1:27017/wonderlist";
+// const dbUrl = process.env.ATLASDB_URL;
 
-main()
+    main()
     .then(() => console.log('Connected!'))
     .catch((err) => console.log(err));
 async function main(){
-    await mongoose.connect(dbUrl);
+    await mongoose.connect(MONGO_URL);
 }
 
 app.set("view engine","ejs");
@@ -44,7 +44,7 @@ app.engine("ejs",ejsMate);
 app.use(express.static(path.join(__dirname,"/public")));
 
 const store = MongoStore.create({
-    mongoUrl : dbUrl,
+    mongoUrl : MONGO_URL,
     crypto:{
         secret:process.env.SECRET,
     },
@@ -108,6 +108,51 @@ app.get("/listings",wrapAsync(async (req,res) => {
     res.render("listings/index.ejs",{allListings});
 }));
 
+app.get("/listings/destinations",wrapAsync(async(req,res)=>{
+    let dest = req.query.destination;
+    let AllListings = await Listing.find({location:dest});
+    res.render("filters/Location.ejs",{AllListings});
+}));
+app.get("/listings/trending", wrapAsync(async(req,res) => {
+    let listings = await Listing.find({category:"Trending"});
+    res.render("filters/trending.ejs",{listings});
+}));
+
+app.get("/listings/iconic", wrapAsync(async(req,res) => {
+    let listings = await Listing.find({category:"Iconic Cities"});
+    res.render("filters/iconic.ejs",{listings});
+}));
+
+app.get("/listings/moutains", wrapAsync(async(req,res) => {
+    let listings = await Listing.find({category:"Mountains"});
+    res.render("filters/mountains.ejs",{listings});
+}));
+
+app.get("/listings/castles", wrapAsync(async(req,res) => {
+    let listings = await Listing.find({category:"Castles"});
+    res.render("filters/castles.ejs",{listings});
+}));
+
+app.get("/listings/pools", wrapAsync(async(req,res) => {
+    let listings = await Listing.find({category:"Amazing Pools"});
+    res.render("filters/pools.ejs",{listings});
+}));
+
+app.get("/listings/beach", wrapAsync(async(req,res) => {
+    let listings = await Listing.find({category:"Beach"});
+    res.render("filters/beach.ejs",{listings});
+}));
+
+app.get("/listings/nature", wrapAsync(async(req,res) => {
+    let listings = await Listing.find({category:"Nature"});
+    res.render("filters/nature.ejs",{listings});
+}));
+
+app.get("/listings/winter", wrapAsync(async(req,res) => {
+    let listings = await Listing.find({category:"Winter"});
+    res.render("filters/winter.ejs",{listings});
+}));
+
 app.get("/listings/new",isLoggedIn,(req,res) => {
     res.render("listings/new.ejs");
 });
@@ -124,6 +169,7 @@ app.get("/listings/:id/edit",isLoggedIn,isOwner,wrapAsync(async (req,res) => {
     res.render("listings/edit.ejs",{listing,originalImageUrl});
 }));
 
+
 app.get("/listings/:id",wrapAsync(async (req,res) => {
     let {id} = req.params;
     const listing= await Listing.findById(id).populate({path:"reviews",populate:{path:"author"},}).populate("owner");
@@ -133,6 +179,7 @@ app.get("/listings/:id",wrapAsync(async (req,res) => {
     }
     res.render("listings/show.ejs",{listing});
 }));
+
 app.put("/listings/:id",isLoggedIn,isOwner,upload.single('listing[image]'),validateListing,wrapAsync(async (req,res) => {
     let {id}= req.params;
     let listing=await Listing.findByIdAndUpdate(id,{...req.body.listing});
@@ -147,7 +194,7 @@ app.put("/listings/:id",isLoggedIn,isOwner,upload.single('listing[image]'),valid
 }));
 
 app.post("/listings",isLoggedIn,upload.single('listing[image]'),validateListing,wrapAsync(async (req,res,next) => {
-    let response = await geocodingClient.forwardGeocode({
+     let response = await geocodingClient.forwardGeocode({
         query:req.body.listing.location,
         limit:1,
     }).send();
@@ -157,10 +204,12 @@ app.post("/listings",isLoggedIn,upload.single('listing[image]'),validateListing,
     newlisting.owner=req.user._id;
     newlisting.image={url,filename};
     newlisting.geometry=response.body.features[0].geometry;
+    newlisting.category=req.body.listing.category;
     await newlisting.save();
     req.flash("success","New Listing Created");
     res.redirect("/listings");
 }));
+
 app.delete("/listings/:id",isLoggedIn,isOwner,wrapAsync(async (req,res) => {
     let {id} = req.params;
     let delList = await Listing.findByIdAndDelete(id);
@@ -231,7 +280,7 @@ app.get("/logout",(req,res,next) => {
 });
 
 app.use((req,res,next) => {
-    next(new ExpressError(404,"Page not found!"));
+    next(new ExpressError(404,"Page not found!") );
 });
 
 app.use((err, req, res, next) => {

@@ -18,6 +18,19 @@
             <label for="image" class="form-label">Upload Listing Image</label>
             <input name="listing[image]" class="form-control" type="file" required> 
         </div>
+        <br>
+         <div>
+            <select class="form-select" name="listing[category]" aria-label="Select a category">
+                <option selected>Iconic Cities</option>
+                <option value="Trending">Trending</option>
+                <option value="Mountains">Mountains</option>
+                <option value="Castles">Castles</option>
+                <option value="Amazing Pools">Amazing Pools</option>
+                <option value="Beach">Beach</option>
+                <option value="Nature">Nature</option>
+                <option value="Winter">Winter</option>
+            </select>
+        </div>
         <div class="mb-3">
             <label for="price" class="form-label">Price</label>
             <input name="listing[price]" placeholder="1200" type="number" class="form-control" required>

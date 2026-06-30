@@ -1,0 +1,43 @@
+<% layout("/layouts/boilerplate")%>
+<style>
+    .dest-container{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .p-red{
+        margin-Top:100px;
+        margin-Left:400px;
+        border-radius:50px;
+        border:1px black solid;
+        color:red;
+        padding:1rem 1rem;
+    }
+    h2{
+        margin-Top:50px;
+    }
+</style>
+<body>
+    <h2>Listings Based On Destination</h2>
+    <div class="dest-container">
+        <%if(AllListings.length == 0){%>
+            <p class="p-red">There is no such Destination</p>
+        <%}%>
+    <% for(list of AllListings) { %>
+        <div class="dest-card">
+        <a href="/listings/<%= list._id %>">
+            <div class="card" style="width: 18rem;">
+                <img src="<%=list.image.url%>" class="card-img-top" alt="image">
+                <div class="card-body">
+                    <p class="card-text"><%=list.title%></p>
+                    <p class="card-text">
+                        &#8377;<%=list.price.toLocaleString("en-IN") %>/night
+                        <i class="tax-info">&nbsp;&nbsp;&nbsp;+18% GST</i>
+                    </p>
+                </div>
+            </div>
+        </a>
+        </div>
+    <% } %>
+    </div>
+</body>

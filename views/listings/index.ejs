@@ -43,53 +43,44 @@
 
 <div class="container mb-3 mt-2">
     <div class="d-flex flex-wrap align-items-center gap-4 outer">
-
         <div class="icon">
-            <i class="fa-solid fa-fire fa-lg"></i>
+            <a href="/listings/trending"><i class="fa-solid fa-fire fa-lg"></i></a>
             <p>Trending</p>
         </div>
+       
 
         <div class="icon">
-            <i class="fa-solid fa-bed fa-lg"></i>
-            <p>Rooms</p>
-        </div>
-
-        <div class="icon">
-            <i class="fa-solid fa-city fa-lg"></i>
+            <a href="/listings/iconic"><i class="fa-solid fa-city fa-lg"></i></a>
             <p>Iconic Cities</p>
         </div>
 
         <div class="icon">
-            <i class="fa-solid fa-mountain fa-lg"></i>
+            <a href="/listings/moutains"><i class="fa-solid fa-mountain fa-lg"></i></a>
             <p>Mountains</p>
         </div>
 
         <div class="icon">
-            <i class="fa-solid fa-chess-rook fa-lg"></i>
+            <a href="/listings/castles"><i class="fa-solid fa-chess-rook fa-lg"></i></a>
             <p>Castles</p>
         </div>
 
         <div class="icon">
-            <i class="fa-solid fa-water fa-lg"></i>
+            <a href="/listings/pools"><i class="fa-solid fa-water fa-lg"></i></a>
             <p>Amazing Pools</p>
         </div>
 
         <div class="icon">
-            <i class="fa-solid fa-umbrella-beach fa-lg"></i>
+            <a href="/listings/beach"><i class="fa-solid fa-umbrella-beach fa-lg"></i></a>
             <p>Beach</p>
         </div>
-
         <div class="icon">
-            <i class="fa-solid fa-tree fa-lg"></i>
+            <a href="/listings/nature"><i class="fa-solid fa-tree fa-lg"></i></a>
             <p>Nature</p>
         </div>
-
         <div class="icon">
-            <i class="fa-solid fa-snowflake fa-lg"></i>
+            <a href="/listings/winter"><i class="fa-solid fa-snowflake fa-lg"></i></a>
             <p>Winter</p>
         </div>
-
-        <!-- TAX TOGGLE -->
         <div class="tax-toggle">
             <p>Display total after taxes</p>
 
@@ -109,7 +100,6 @@
 
                 <div class="card-body">
                     <p class="card-text"><%=list.title%></p>
-
                     <p class="card-text">
                         &#8377;<%=list.price.toLocaleString("en-IN") %>/night
                         <i class="tax-info">&nbsp;&nbsp;&nbsp;+18% GST</i>

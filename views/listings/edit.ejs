@@ -23,38 +23,38 @@
             <input name="listing[image]" type="file" class="form-control">
         </div>
         <div class="row">
-
-    <div class="col-md-3">
-        <div class="mb-3">
-            <label for="price" class="form-label">Price</label>
-
-            <input
-                name="listing[price]"
-                value="<%= listing.price %>"
-                type="number"
-                class="form-control"
-                required
-                >
-            <div class="invalid-feedback">Please Enter valid price</div>
+            <div class="col-md-3">
+                <div class="mb-3">
+                    <label for="category" class="form-label">Provide category</label>
+                    <select class="form-select" name="listing[category]" aria-label="Select a category">
+                        <option selected>Iconic Cities</option>
+                        <option value="Trending">Trending</option>
+                        <option value="Mountains">Mountains</option>
+                        <option value="Castles">Castles</option>
+                        <option value="Amazing Pools">Amazing Pools</option>
+                        <option value="Beach">Beach</option>
+                        <option value="Nature">Nature</option>
+                        <option value="Winter">Winter</option>
+                    </select>
+                </div>
+            </div>
         </div>
-    </div>
 
-    <div class="col-md-8">
-        <div class="mb-3">
-            <label for="location" class="form-label">Location</label>
-
-            <input
-                name="listing[location]"
-                value="<%= listing.location %>"
-                type="text"
-                class="form-control"
-                required
-            >
-            <div class="invalid-feedback">Enter a valid location</div>
+        <div class="col-md-3">
+            <div class="mb-3">
+                <label for="price" class="form-label">Price</label>
+                <input name="listing[price]" value="<%= listing.price %>" type="number" class="form-control" required>
+                <div class="invalid-feedback">Please Enter valid price</div>
+            </div>
         </div>
-    </div>
 
-</div>
+        <div class="col-md-8">
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input name="listing[location]"  value="<%= listing.location %>" type="text"  class="form-control" required>
+                <div class="invalid-feedback">Enter a valid location</div>
+            </div>
+        </div>
          <div class="mb-3">
             <label for="country" class="form-label">Country</label>
             <input name="listing[country]" value="<%=listing.country%>" type="text" class="form-control" required>

@@ -35,6 +35,11 @@ const ListingSchema = new mongoose.Schema({
       type: [Number],
       required: true
     }
+  },
+  category:{
+    type:String,
+    enum:["trending","Iconic Cities","Mountains","Castles","Amazing Pools","Beach","Nature","Winter"],
+    required:true
   }
 });
 ListingSchema.post("findOneAndDelete",async(listing) => {

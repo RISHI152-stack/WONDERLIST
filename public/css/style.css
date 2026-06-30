@@ -37,13 +37,19 @@ a:hover{
     text-decoration: underline !important;
 }
 footer{
-    background-color: aquamarine;
+    background-color: cornflowerblue;
+}
+.other-terms a{
+    color:blue;
 }
 .cards-container{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 30px;
     padding: 20px;
+}
+.social-info a{
+    color:blue;
 }
 
 .card{
