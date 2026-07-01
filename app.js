@@ -26,14 +26,14 @@ const mbxGeocoding = require("@mapbox/mapbox-sdk/services/geocoding");
 const mapToken = process.env.MAP_TOKEN;
 const geocodingClient=mbxGeocoding({accessToken:mapToken});
    
-const MONGO_URL="mongodb://127.0.0.1:27017/wonderlist";
-// const dbUrl = process.env.ATLASDB_URL;
+// const MONGO_URL="mongodb://127.0.0.1:27017/wonderlist";
+const dbUrl = process.env.ATLASDB_URL;
 
     main()
     .then(() => console.log('Connected!'))
     .catch((err) => console.log(err));
 async function main(){
-    await mongoose.connect(MONGO_URL);
+    await mongoose.connect(dbUrl);
 }
 
 app.set("view engine","ejs");
@@ -44,7 +44,7 @@ app.engine("ejs",ejsMate);
 app.use(express.static(path.join(__dirname,"/public")));
 
 const store = MongoStore.create({
-    mongoUrl : MONGO_URL,
+    mongoUrl : dbUrl,
     crypto:{
         secret:process.env.SECRET,
     },
